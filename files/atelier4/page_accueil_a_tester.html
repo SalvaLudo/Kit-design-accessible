@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruche &amp; Co – page d'accueil (version à tester)</title>
+<style>
+  * { outline: none; box-sizing: border-box; }
+  body { margin: 0; font-family: Montserrat, "Segoe UI", Arial, sans-serif; color: #2C3E50; padding-bottom: 0; }
+  header { position: sticky; top: 0; z-index: 5; background: #fff; height: 110px; display: flex; align-items: center; gap: 40px; padding: 0 40px; border-bottom: 2px solid #DFE6E9; }
+  .logo { font-size: 2rem; font-weight: 800; color: #F39C12; margin-right: 40px; }
+  .nav span { margin-right: 34px; font-weight: 600; cursor: pointer; }
+  .login { margin-left: auto; margin-right: 110px; font-weight: 600; cursor: pointer; }
+  .cart { position: absolute; right: 40px; border: 2px solid #2C3E50; border-radius: 18px; padding: 6px 14px; color: #2C3E50; text-decoration: none; font-weight: 700; font-size: .85rem; }
+  .search { position: fixed; top: 32px; right: 300px; z-index: 6; display: flex; gap: 4px; }
+  .search input { width: 300px; height: 46px; border: 2px solid #DFE6E9; border-radius: 8px; padding: 0 12px; font: inherit; }
+  .search button { width: 46px; height: 46px; border: 0; border-radius: 8px; background: #F39C12; color: #fff; font-size: 1.2rem; }
+  .hero { margin: 20px 40px; height: 400px; background: #FDF6E3; border-radius: 18px; position: relative; overflow: hidden; }
+  .slide { position: absolute; inset: 0; display: flex; align-items: center; gap: 80px; padding: 0 160px; opacity: 0; transition: opacity .6s; }
+  .slide.on { opacity: 1; }
+  .slide img { width: 300px; }
+  .slide .h { font-size: 2.8rem; font-weight: 800; }
+  .slide p { color: #95A5A6; font-size: 1.2rem; }
+  .btn { display: inline-block; background: #F39C12; color: #fff; text-decoration: none; font-weight: 700; padding: 16px 44px; border-radius: 8px; }
+  .arrow { position: absolute; top: 175px; width: 52px; height: 52px; border-radius: 50%; background: #fff; border: 2px solid #DFE6E9; font-size: 1.8rem; text-align: center; line-height: 46px; cursor: pointer; z-index: 2; }
+  h2 { margin: 40px 40px 20px; font-size: 1.9rem; }
+  .cards { display: flex; gap: 40px; padding: 0 40px 40px; }
+  .card { flex: 1; border: 1px solid #E3E8F0; border-radius: 14px; overflow: hidden; position: relative; }
+  .card img { width: 100%; height: 150px; object-fit: contain; background: #FDF6E3; }
+  .card .heart { position: absolute; top: 12px; right: 16px; color: #B2BEC3; cursor: pointer; }
+  .card .body { padding: 18px 24px 26px; }
+  .card .name { color: #2C3E50; text-decoration: none; font-weight: 700; font-size: 1.35rem; }
+  .card .price { color: #F39C12; font-weight: 800; font-size: 1.35rem; margin-top: 12px; }
+  .news { background: #EEF3FB; padding: 30px 40px; display: flex; align-items: center; gap: 40px; }
+  .news strong { font-size: 1.35rem; }
+  .news input { width: 420px; height: 50px; border: 2px solid #DFE6E9; border-radius: 8px; padding: 0 12px; font: inherit; }
+  .news button { height: 50px; padding: 0 40px; border: 0; border-radius: 8px; background: #F39C12; color: #fff; font-weight: 700; font: inherit; font-weight: 700; }
+  footer { background: #001D47; padding: 40px; display: flex; gap: 50px; }
+  footer a { color: #fff; font-weight: 600; }
+  .cookies { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9; background: #fff; border-top: 2px solid #9AA5B4; padding: 22px 40px; display: flex; align-items: center; gap: 20px; }
+  .cookies p { margin: 0 auto 0 0; }
+  .cookies button { height: 50px; padding: 0 30px; border-radius: 8px; border: 2px solid #2C3E50; background: #fff; font: inherit; font-weight: 700; color: #2C3E50; }
+  .cookies .acc { background: #F39C12; color: #fff; border: 0; }
+  .veil { display: none; position: fixed; inset: 0; background: rgba(44,62,80,.65); z-index: 20; }
+  .modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 21; background: #fff; width: 560px; border-radius: 18px; padding: 40px; }
+  .open .veil, .open .modal { display: block; }
+  .modal .t { font-size: 2rem; font-weight: 800; }
+  .modal .x { position: absolute; top: 30px; right: 30px; font-size: 1.8rem; cursor: pointer; }
+  .modal label { display: block; font-weight: 700; margin: 22px 0 8px; }
+  .modal input { width: 100%; height: 52px; border: 2px solid #8395A7; border-radius: 8px; font: inherit; padding: 0 12px; }
+  .modal .forgot { display: inline-block; margin: 14px 0; color: #176AE5; font-weight: 700; }
+  .modal button { width: 100%; height: 58px; border: 0; border-radius: 8px; background: #B54708; color: #fff; font: inherit; font-weight: 700; }
+  .hint { position: fixed; left: 10px; bottom: 140px; z-index: 30; background: #001D47; color: #fff; font-size: .8rem; padding: 6px 10px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Ruche &amp; Co</div>
+  <div class="nav"><span>Épicerie</span><span>Miels</span><span>Fruits et légumes</span><span>Recettes</span></div>
+  <span class="login" onclick="document.body.classList.add('open')">👤 Se connecter</span>
+  <a class="cart" href="#">Panier</a>
+</header>
+<div class="hero">
+  <div class="slide on"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MjAiIGhlaWdodD0iNTYwIiB2aWV3Qm94PSI2MCAxOTUgNjIwIDU2MCI+PHJlY3QgeD0iNjAiIHk9IjE5NSIgd2lkdGg9IjYyMCIgaGVpZ2h0PSI1NjAiIHJ4PSIxOCIgZmlsbD0iI0ZERjZFMyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjc1IiB5PSIzMDUiIHdpZHRoPSIxOTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzJDM0U1MCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjUwIiB5PSIzNTAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMzIwIiByeD0iNDAiIGZpbGw9IiNFOEEzM0QiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPjxyZWN0IHg9IjI2NSIgeT0iMzcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMjYwIiByeD0iMTUiIGZpbGw9IiNGNUM5N0EiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjciLz48cmVjdCB4PSIyODUiIHk9IjQ0NSIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIxMjAiIHJ4PSI4IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgLz48dGV4dCB4PSIzNzAiIHk9IjQ5NSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+TWllbCBkZTwvdGV4dD48dGV4dCB4PSIzNzAiIHk9IjUyMSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+bGF2YW5kZTwvdGV4dD48cGF0aCBkPSJNMzIwIDU0NyBxNTAgLTE0IDEwMCAwIiBzdHJva2U9IiM4RTdDQzMiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==" alt=""><div><div class="h">Les miels de l’hiver</div><p>Châtaignier, sapin, bruyère : nos miels de saison.</p><a class="btn" href="#">Découvrir</a></div></div><div class="slide"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MjAiIGhlaWdodD0iNTYwIiB2aWV3Qm94PSI2MCAxOTUgNjIwIDU2MCI+PHJlY3QgeD0iNjAiIHk9IjE5NSIgd2lkdGg9IjYyMCIgaGVpZ2h0PSI1NjAiIHJ4PSIxOCIgZmlsbD0iI0ZERjZFMyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjc1IiB5PSIzMDUiIHdpZHRoPSIxOTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzJDM0U1MCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjUwIiB5PSIzNTAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMzIwIiByeD0iNDAiIGZpbGw9IiNFOEEzM0QiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPjxyZWN0IHg9IjI2NSIgeT0iMzcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMjYwIiByeD0iMTUiIGZpbGw9IiNGNUM5N0EiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjciLz48cmVjdCB4PSIyODUiIHk9IjQ0NSIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIxMjAiIHJ4PSI4IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgLz48dGV4dCB4PSIzNzAiIHk9IjQ5NSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+TWllbCBkZTwvdGV4dD48dGV4dCB4PSIzNzAiIHk9IjUyMSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+bGF2YW5kZTwvdGV4dD48cGF0aCBkPSJNMzIwIDU0NyBxNTAgLTE0IDEwMCAwIiBzdHJva2U9IiM4RTdDQzMiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==" alt=""><div><div class="h">Recettes au miel</div><p>Pains d’épices, nougats et tisanes pour l’hiver.</p><a class="btn" href="#">Découvrir</a></div></div><div class="slide"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MjAiIGhlaWdodD0iNTYwIiB2aWV3Qm94PSI2MCAxOTUgNjIwIDU2MCI+PHJlY3QgeD0iNjAiIHk9IjE5NSIgd2lkdGg9IjYyMCIgaGVpZ2h0PSI1NjAiIHJ4PSIxOCIgZmlsbD0iI0ZERjZFMyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjc1IiB5PSIzMDUiIHdpZHRoPSIxOTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzJDM0U1MCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjUwIiB5PSIzNTAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMzIwIiByeD0iNDAiIGZpbGw9IiNFOEEzM0QiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPjxyZWN0IHg9IjI2NSIgeT0iMzcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMjYwIiByeD0iMTUiIGZpbGw9IiNGNUM5N0EiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjciLz48cmVjdCB4PSIyODUiIHk9IjQ0NSIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIxMjAiIHJ4PSI4IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgLz48dGV4dCB4PSIzNzAiIHk9IjQ5NSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+TWllbCBkZTwvdGV4dD48dGV4dCB4PSIzNzAiIHk9IjUyMSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+bGF2YW5kZTwvdGV4dD48cGF0aCBkPSJNMzIwIDU0NyBxNTAgLTE0IDEwMCAwIiBzdHJva2U9IiM4RTdDQzMiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==" alt=""><div><div class="h">Livraison offerte</div><p>Dès 49 € d’achat, partout en France.</p><a class="btn" href="#">Découvrir</a></div></div>
+  <div class="arrow" style="left:24px" onclick="go(-1)">‹</div><div class="arrow" style="right:24px" onclick="go(1)">›</div>
+</div>
+<h2>Nos best-sellers</h2>
+<div class="cards"><div class="card"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MjAiIGhlaWdodD0iNTYwIiB2aWV3Qm94PSI2MCAxOTUgNjIwIDU2MCI+PHJlY3QgeD0iNjAiIHk9IjE5NSIgd2lkdGg9IjYyMCIgaGVpZ2h0PSI1NjAiIHJ4PSIxOCIgZmlsbD0iI0ZERjZFMyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjc1IiB5PSIzMDUiIHdpZHRoPSIxOTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzJDM0U1MCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjUwIiB5PSIzNTAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMzIwIiByeD0iNDAiIGZpbGw9IiNFOEEzM0QiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPjxyZWN0IHg9IjI2NSIgeT0iMzcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMjYwIiByeD0iMTUiIGZpbGw9IiNGNUM5N0EiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjciLz48cmVjdCB4PSIyODUiIHk9IjQ0NSIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIxMjAiIHJ4PSI4IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgLz48dGV4dCB4PSIzNzAiIHk9IjQ5NSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+TWllbCBkZTwvdGV4dD48dGV4dCB4PSIzNzAiIHk9IjUyMSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+bGF2YW5kZTwvdGV4dD48cGF0aCBkPSJNMzIwIDU0NyBxNTAgLTE0IDEwMCAwIiBzdHJva2U9IiM4RTdDQzMiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==" alt="Miel"><span class="heart" onclick="this.textContent=this.textContent=='♡'?'♥':'♡'">♡</span>
+<div class="body"><a href="#" class="name">Miel de lavande bio</a><div class="price">24,90 €</div></div></div><div class="card"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MjAiIGhlaWdodD0iNTYwIiB2aWV3Qm94PSI2MCAxOTUgNjIwIDU2MCI+PHJlY3QgeD0iNjAiIHk9IjE5NSIgd2lkdGg9IjYyMCIgaGVpZ2h0PSI1NjAiIHJ4PSIxOCIgZmlsbD0iI0ZERjZFMyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjc1IiB5PSIzMDUiIHdpZHRoPSIxOTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzJDM0U1MCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjUwIiB5PSIzNTAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMzIwIiByeD0iNDAiIGZpbGw9IiNFOEEzM0QiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPjxyZWN0IHg9IjI2NSIgeT0iMzcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMjYwIiByeD0iMTUiIGZpbGw9IiNGNUM5N0EiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjciLz48cmVjdCB4PSIyODUiIHk9IjQ0NSIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIxMjAiIHJ4PSI4IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgLz48dGV4dCB4PSIzNzAiIHk9IjQ5NSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+TWllbCBkZTwvdGV4dD48dGV4dCB4PSIzNzAiIHk9IjUyMSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+bGF2YW5kZTwvdGV4dD48cGF0aCBkPSJNMzIwIDU0NyBxNTAgLTE0IDEwMCAwIiBzdHJva2U9IiM4RTdDQzMiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==" alt="Miel"><span class="heart" onclick="this.textContent=this.textContent=='♡'?'♥':'♡'">♡</span>
+<div class="body"><a href="#" class="name">Miel de châtaignier</a><div class="price">8,90 €</div></div></div><div class="card"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MjAiIGhlaWdodD0iNTYwIiB2aWV3Qm94PSI2MCAxOTUgNjIwIDU2MCI+PHJlY3QgeD0iNjAiIHk9IjE5NSIgd2lkdGg9IjYyMCIgaGVpZ2h0PSI1NjAiIHJ4PSIxOCIgZmlsbD0iI0ZERjZFMyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjc1IiB5PSIzMDUiIHdpZHRoPSIxOTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzJDM0U1MCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjUwIiB5PSIzNTAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMzIwIiByeD0iNDAiIGZpbGw9IiNFOEEzM0QiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPjxyZWN0IHg9IjI2NSIgeT0iMzcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMjYwIiByeD0iMTUiIGZpbGw9IiNGNUM5N0EiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjciLz48cmVjdCB4PSIyODUiIHk9IjQ0NSIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIxMjAiIHJ4PSI4IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgLz48dGV4dCB4PSIzNzAiIHk9IjQ5NSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+TWllbCBkZTwvdGV4dD48dGV4dCB4PSIzNzAiIHk9IjUyMSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+bGF2YW5kZTwvdGV4dD48cGF0aCBkPSJNMzIwIDU0NyBxNTAgLTE0IDEwMCAwIiBzdHJva2U9IiM4RTdDQzMiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==" alt="Miel"><span class="heart" onclick="this.textContent=this.textContent=='♡'?'♥':'♡'">♡</span>
+<div class="body"><a href="#" class="name">Miel de sapin</a><div class="price">11,50 €</div></div></div></div>
+<div class="news"><strong>Recevez nos recettes au miel</strong><input tabindex="1" placeholder="Votre adresse e-mail"><button>S’inscrire</button></div>
+<footer><a href="#">Mentions légales</a><a href="#">Accessibilité : partiellement conforme</a><a href="#">Plan du site</a><a href="#">Contact</a></footer>
+<div class="search"><input placeholder="Rechercher un produit"><button>⌕</button></div>
+<div class="cookies"><p><strong>Nous utilisons des cookies pour mesurer l’audience.</strong><br>Vous pouvez les accepter, les refuser ou les personnaliser.</p>
+  <button>Personnaliser</button><button>Refuser</button><button class="acc">Accepter</button></div>
+<div class="veil"></div>
+<div class="modal">
+  <div class="t">Se connecter</div><span class="x" onclick="document.body.classList.remove('open')">×</span>
+  <p>Accédez à vos commandes et à vos favoris.</p>
+  <label>Adresse e-mail</label><input type="email">
+  <label>Mot de passe</label><input type="password">
+  <a class="forgot" href="#">Mot de passe oublié ?</a>
+  <button>Se connecter</button>
+  <p>Pas encore de compte ? <a href="#">Créer un compte</a></p>
+</div>
+<script>
+  let i = 0; const sl = document.querySelectorAll('.slide');
+  function go(d) { sl[i].classList.remove('on'); i = (i + d + sl.length) % sl.length; sl[i].classList.add('on'); }
+  setInterval(() => go(1), 4000);
+</script>
+</body>
+</html>

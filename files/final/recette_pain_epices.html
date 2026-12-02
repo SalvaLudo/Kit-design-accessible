@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pain d'épices au miel – Recettes – Ruche &amp; Co</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Montserrat, "Segoe UI", Arial, sans-serif; color: #2C3E50; line-height: 1.5; background: #fff; }
+  :focus-visible { outline: 3px solid #001D47; outline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: 24px; top: -80px; z-index: 50; background: #001D47; color: #fff; font-weight: 700; padding: 12px 24px; border-radius: 6px; }
+  .skip:focus { top: 10px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px; padding: 16px 40px; border-bottom: 2px solid #DFE6E9; }
+  .logo { font-size: 1.9rem; font-weight: 800; color: #B54708; text-decoration: none; }
+  header nav ul { display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; margin: 0; padding: 0; }
+  header nav a { color: #2C3E50; font-weight: 600; }
+  .search { display: flex; gap: 4px; margin-left: auto; }
+  .search input { width: 260px; max-width: 60vw; min-height: 44px; border: 2px solid #8395A7; border-radius: 8px; padding: 0 12px; font: inherit; }
+  .search button { min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: #B54708; color: #fff; font-size: 1.1rem; cursor: pointer; }
+  .promo-band { background: #F1C40F; overflow: hidden; white-space: nowrap; padding: 8px 0; }
+  .promo-band span { display: inline-block; padding-left: 100%; animation: defile 14s linear infinite; font-weight: 700; color: #2C3E50; }
+  @keyframes defile { to { transform: translateX(-100%); } }
+  .crumb ol { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 16px 40px 0; font-size: .95rem; }
+  .crumb li + li::before { content: "›"; margin: 0 .5rem; }
+  .crumb a { color: #2C3E50; }
+  main { padding: 0 40px 40px; position: relative; }
+  .layout { display: flex; flex-wrap: wrap; gap: 40px; }
+  .main-col { flex: 3 1 560px; min-width: 0; }
+  .side { flex: 1 1 260px; }
+  .hero { position: relative; margin: 20px 0 0; }
+  .hero img { width: 100%; height: auto; display: block; border-radius: 16px; }
+  .hero .title { position: absolute; left: 24px; bottom: 24px; right: 24px; background: rgba(0,29,71,.78); color: #fff; border-radius: 12px; padding: 14px 22px; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin: 18px 0; color: #95A5A6; font-size: 1rem; }
+  .level { display: inline-flex; align-items: center; gap: 8px; color: #2C3E50; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; background: #F39C12; display: inline-block; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .tags li { width: 6.6em; height: 2em; line-height: 2em; text-align: center; overflow: hidden; white-space: nowrap; border-radius: 1em; background: #EEF3FB; font-size: .9rem; font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 26px; }
+  .actions a { color: #176AE5; font-weight: 700; }
+  .fav { width: 48px; height: 48px; border-radius: 50%; border: 2px solid #8395A7; background: #fff; font-size: 24px; cursor: pointer; }
+  .fav[aria-pressed="true"] { color: #C0392B; }
+  .share { display: flex; gap: 2px; align-items: center; }
+  .share span { font-size: .9rem; margin-right: 8px; }
+  .share button { width: 18px; height: 18px; padding: 0; border: 0; border-radius: 3px; background: #2C3E50; color: #fff; font-size: 10px; line-height: 18px; cursor: pointer; }
+  .print { position: absolute; right: 40px; top: -46px; min-height: 44px; padding: 0 18px; border: 2px solid #2C3E50; border-radius: 8px; background: #fff; font: inherit; font-weight: 700; color: #2C3E50; cursor: pointer; }
+  h2 { font-size: 1.6rem; margin: 30px 0 12px; }
+  .tip { position: relative; border-bottom: 2px dotted #2C3E50; cursor: help; }
+  .tip .bubble { display: none; position: absolute; left: 0; top: 1.8em; z-index: 3; width: 280px; background: #001D47; color: #fff; font-size: .9rem; padding: 10px 14px; border-radius: 8px; }
+  .tip:hover .bubble { display: block; }
+  .btn { min-height: 52px; padding: .6rem 1.6rem; border: 0; border-radius: 8px; background: #B54708; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .btn2 { min-height: 48px; padding: .5rem 1.4rem; border: 2px solid #2C3E50; border-radius: 8px; background: #fff; color: #2C3E50; font: inherit; font-weight: 700; cursor: pointer; }
+  .status { min-height: 1.5em; color: #1E7B45; font-weight: 700; margin: 10px 0 0; }
+  ol.steps li { margin-bottom: 10px; }
+  .player { border-radius: 12px; overflow: hidden; background: #3B2A1E; }
+  .player img { width: 100%; display: block; }
+  .player .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 14px; background: #001D47; color: #fff; }
+  .player .bar button { min-height: 40px; padding: 0 14px; border: 2px solid #fff; border-radius: 6px; background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .player .bar button[aria-pressed="true"] { background: #fff; color: #001D47; }
+  .player .cc { background: #000; color: #fff; text-align: center; padding: 6px; font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; min-width: 420px; width: 100%; }
+  caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
+  th, td { border: 1px solid #C9D6EA; padding: 8px 12px; text-align: left; }
+  td.n { text-align: right; }
+  thead th { background: #001D47; color: #fff; }
+  tbody tr:nth-child(odd) { background: #EEF3FB; }
+  .chart img { max-width: 100%; height: auto; }
+  .bees { display: block; margin: 30px 0 0; }
+  .side .box { border: 2px solid #8395A7; border-radius: 14px; padding: 20px; margin-top: 20px; }
+  .side img { max-width: 100%; height: auto; display: block; }
+  .h2like { font-size: 1.6rem; font-weight: 700; margin: 40px 0 12px; }
+  .related { display: flex; flex-wrap: wrap; gap: 24px; list-style: none; padding: 0; margin: 0; }
+  .related li { flex: 1 1 220px; border: 2px solid #8395A7; border-radius: 12px; padding: 16px; }
+  .related h3 { margin: 0 0 6px; font-size: 1.15rem; }
+  .related a { color: #176AE5; font-weight: 700; }
+  form.avis { max-width: 560px; }
+  form.avis label { display: block; font-weight: 700; margin: 16px 0 6px; }
+  form.avis input, form.avis textarea { width: 100%; min-height: 48px; border: 2px solid #8395A7; border-radius: 8px; padding: 10px 12px; font: inherit; }
+  form.avis input.bad { border: 3px solid #C62828; }
+  .hint { font-size: .9rem; color: #5D6D6E; margin: 6px 0 0; }
+  footer ul { background: #001D47; padding: 30px 40px; display: flex; flex-wrap: wrap; gap: 16px 40px; list-style: none; margin: 0; }
+  footer a { color: #fff; font-weight: 600; }
+  footer a:focus-visible { outline-color: #fff; }
+  dialog { border: 0; border-radius: 16px; padding: 32px; width: 520px; max-width: 92vw; }
+  dialog::backdrop { background: rgba(44,62,80,.65); }
+  dialog h2 { margin-top: 0; }
+  dialog .x { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #8395A7; background: #fff; font-size: 1.4rem; cursor: pointer; }
+  dialog label { display: block; font-weight: 700; margin: 12px 0 6px; }
+  dialog input { width: 100%; min-height: 48px; border: 2px solid #8395A7; border-radius: 8px; padding: 0 12px; font: inherit; }
+  @media (max-width: 700px) {
+    header, main, .crumb ol { padding-left: 16px; padding-right: 16px; }
+    .print { position: static; margin-top: 20px; }
+    .hero .title { position: static; border-radius: 0 0 12px 12px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header>
+  <a class="logo" href="#">Ruche &amp; Co<span class="sr"> – accueil</span></a>
+  <nav aria-label="Menu principal"><ul><li><a href="#">Épicerie</a></li><li><a href="#">Miels</a></li><li><a href="#" aria-current="page">Recettes</a></li><li><a href="#">Panier</a></li></ul></nav>
+  <form class="search" role="search" onsubmit="event.preventDefault()"><label class="sr" for="q">Rechercher</label><input id="q" type="search" placeholder="Rechercher une recette"><button type="submit"><span aria-hidden="true">⌕</span><span class="sr">Rechercher</span></button></form>
+</header>
+<div class="promo-band" aria-hidden="false"><span>Fête du miel : du 1er au 15 décembre, −15 % sur tous les miels de saison · Fête du miel : du 1er au 15 décembre, −15 % sur tous les miels de saison</span></div>
+<nav class="crumb" aria-label="Fil d'Ariane"><ol><li><a href="#">Accueil</a></li><li><a href="#">Recettes</a></li><li aria-current="page">Pain d’épices au miel</li></ol></nav>
+<main id="contenu" tabindex="-1">
+<div class="layout">
+<div class="main-col">
+  <figure class="hero">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjUyMCIgdmlld0JveD0iMCAwIDEyMDAgNTIwIj4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNTIwIiBmaWxsPSIjRkRGNkUzIi8+PHJlY3QgeD0iMCIgeT0iMzYwIiB3aWR0aD0iMTIwMCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiNFOUQ4QjQiLz4KPHJlY3QgeD0iMjYwIiB5PSIzMDAiIHdpZHRoPSI2ODAiIGhlaWdodD0iOTAiIHJ4PSIyMCIgZmlsbD0iI0I5ODY1QSIvPgo8cGF0aCBkPSJNMzMwIDMwMCBRNjAwIDEyMCA4NzAgMzAwIFoiIGZpbGw9IiM4QjRFMjQiLz48cmVjdCB4PSIzMzAiIHk9IjIzMCIgd2lkdGg9IjU0MCIgaGVpZ2h0PSI5MCIgcng9IjMwIiBmaWxsPSIjOEI0RTI0Ii8+CjxyZWN0IHg9IjM1MCIgeT0iMjUwIiB3aWR0aD0iNzAiIGhlaWdodD0iNzAiIHJ4PSI4IiBmaWxsPSIjQzI3QTNFIi8+PHJlY3QgeD0iNDQwIiB5PSIyNTAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiNDMjdBM0UiLz4KPHJlY3QgeD0iNTMwIiB5PSIyNTAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiNDMjdBM0UiLz48Y2lyY2xlIGN4PSIxMDAwIiBjeT0iMjAwIiByPSI2MCIgZmlsbD0iI0YxQzQwRiIgb3BhY2l0eT0iLjUiLz48L3N2Zz4=" alt="Pain d’épices tranché sur une planche en bois">
+    <div class="title"><h1>Pain d’épices au miel</h1></div>
+  </figure>
+  <div class="meta">
+    <span>Préparation 20 min · Cuisson 50 min · 8 parts</span>
+    <span class="level">Difficulté <span class="dot"></span></span>
+  </div>
+  <ul class="tags"><li>Dessert</li><li>Sans œufs</li><li>Fait maison</li><li>Hiver</li></ul>
+  <div class="actions">
+    <a href="#">Télécharger la recette (PDF, 120 Ko)</a>
+    <button class="fav" type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true'); this.textContent = this.getAttribute('aria-pressed') === 'true' ? '♥' : '♡'">♡</button>
+    <div class="share"><span>Partager :</span><button type="button" aria-label="Partager par e-mail">@</button><button type="button" aria-label="Partager sur Facebook">f</button><button type="button" aria-label="Copier le lien">⧉</button></div>
+    <button class="btn2" type="button" id="open-list">Recevoir la liste de courses</button>
+  </div>
+  <p>Ce pain d’épices moelleux se prépare la veille : il gagne en saveur après une nuit au frais. Pour une version plus douce, remplacez le
+     <span class="tip">miel de châtaignier<span class="bubble">Miel corsé et légèrement amer, récolté en juin dans les Cévennes.</span></span>
+     par un <a href="#">miel de lavande</a>.</p>
+
+  <h2>Ingrédients</h2>
+  <ul>
+    <li>250 g de miel de châtaignier</li><li>250 g de farine de seigle</li><li>100 ml de lait</li>
+    <li>1 sachet de levure chimique</li><li>2 cuillères à café de mélange quatre-épices</li><li>1 pincée de sel</li>
+  </ul>
+  <button class="btn" type="button" onclick="document.getElementById('st1').textContent = '6 ingrédients ajoutés au panier.'">Ajouter les ingrédients au panier</button>
+  <p class="status" id="st1" role="status"></p>
+
+  <h2>Préparation</h2>
+  <ol class="steps">
+    <li>Faites chauffer le lait et le miel sans les faire bouillir.</li>
+    <li>Mélangez la farine, la levure, les épices et le sel.</li>
+    <li>Versez le lait miellé et mélangez jusqu’à obtenir une pâte lisse.</li>
+    <li>Versez dans un moule beurré et enfournez 50 minutes à 160 °C.</li>
+  </ol>
+  <button class="btn2" type="button" onclick="document.getElementById('st2').textContent = 'Minuteur lancé : 50 minutes.'">Lancer le minuteur (50 min)</button>
+  <p class="status" id="st2" role="status"></p>
+
+  <h2>La recette en vidéo</h2>
+  <div class="player">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgOTYwIDQwMCI+PHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMzQjJBMUUiLz4KPHJlY3QgeD0iMzAwIiB5PSIxNjAiIHdpZHRoPSIzNjAiIGhlaWdodD0iMTIwIiByeD0iMjAiIGZpbGw9IiM4QjRFMjQiLz48Y2lyY2xlIGN4PSI0ODAiIGN5PSIyMDAiIHI9IjQ2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik00NjggMTc4IEw1MDAgMjAwIEw0NjggMjIyIFoiIGZpbGw9IiMzQjJBMUUiLz48L3N2Zz4=" alt="">
+    <p class="cc">« Faites chauffer doucement le lait et le miel… »</p>
+    <div class="bar">
+      <button type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true'); this.textContent = this.getAttribute('aria-pressed') === 'true' ? 'Pause' : 'Lecture'">Lecture</button>
+      <button type="button" aria-pressed="true" onclick="const on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on); document.querySelector('.cc').hidden = !on">Sous-titres</button>
+      <span>Vidéo de 3 min 20</span>
+    </div>
+  </div>
+
+  <h2>Valeurs nutritionnelles</h2>
+  <div class="chart"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MjAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNTIwIDI2MCI+CjxyZWN0IHdpZHRoPSI1MjAiIGhlaWdodD0iMjYwIiBmaWxsPSIjZmZmIi8+PGxpbmUgeDE9IjQwIiB5MT0iMjEwIiB4Mj0iNTAwIiB5Mj0iMjEwIiBzdHJva2U9IiM5NUE1QTYiLz4KPHJlY3QgeD0iNzAiIHk9IjYwIiB3aWR0aD0iNzAiIGhlaWdodD0iMTUwIiBmaWxsPSIjMkVDQzcxIi8+PHJlY3QgeD0iMTkwIiB5PSIxNTAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI2MCIgZmlsbD0iI0U3NEMzQyIvPgo8cmVjdCB4PSIzMTAiIHk9IjE4NSIgd2lkdGg9IjcwIiBoZWlnaHQ9IjI1IiBmaWxsPSIjRjM5QzEyIi8+PHJlY3QgeD0iNDMwIiB5PSIxMjAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI5MCIgZmlsbD0iI0YxQzQwRiIvPgo8Y2lyY2xlIGN4PSI3MCIgY3k9IjI0MCIgcj0iNyIgZmlsbD0iIzJFQ0M3MSIvPjxjaXJjbGUgY3g9IjE5MCIgY3k9IjI0MCIgcj0iNyIgZmlsbD0iI0U3NEMzQyIvPjxjaXJjbGUgY3g9IjMxMCIgY3k9IjI0MCIgcj0iNyIgZmlsbD0iI0YzOUMxMiIvPjxjaXJjbGUgY3g9IjQzMCIgY3k9IjI0MCIgcj0iNyIgZmlsbD0iI0YxQzQwRiIvPjwvc3ZnPg==" alt="Graphique"></div>
+  <div class="table-wrap">
+  <table>
+    <caption>Valeurs nutritionnelles pour une part (80 g)</caption>
+    <thead><tr><th scope="col">Nutriment</th><th scope="col">Quantité</th><th scope="col">Apport de référence</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Glucides</th><td class="n">48 g</td><td class="n">18 %</td></tr>
+      <tr><th scope="row">dont sucres</th><td class="n">27 g</td><td class="n">30 %</td></tr>
+      <tr><th scope="row">Lipides</th><td class="n">2 g</td><td class="n">3 %</td></tr>
+      <tr><th scope="row">Protéines</th><td class="n">4 g</td><td class="n">8 %</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <img class="bees" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAyNDAgNjAiPgo8ZyBmaWxsPSIjRjFDNDBGIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSIzMCIgcng9IjE0IiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iMTIwIiBjeT0iMzAiIHJ4PSIxNCIgcnk9IjEwIi8+PGVsbGlwc2UgY3g9IjIxMCIgY3k9IjMwIiByeD0iMTQiIHJ5PSIxMCIvPjwvZz4KPGcgZmlsbD0iIzJDM0U1MCI+PHJlY3QgeD0iMjQiIHk9IjIxIiB3aWR0aD0iNCIgaGVpZ2h0PSIxOCIvPjxyZWN0IHg9IjExNCIgeT0iMjEiIHdpZHRoPSI0IiBoZWlnaHQ9IjE4Ii8+PHJlY3QgeD0iMjA0IiB5PSIyMSIgd2lkdGg9IjQiIGhlaWdodD0iMTgiLz48L2c+PC9zdmc+" alt="" width="240" height="60">
+
+  <p class="h2like">Vous aimerez aussi</p>
+  <ul class="related">
+    <li><h3>Nonnettes au miel</h3><p>Des petits gâteaux fondants fourrés à la confiture.</p><a href="#">Lire la suite</a></li><li><h3>Nougat de Montélimar</h3><p>Miel de lavande, amandes et pistaches.</p><a href="#">Lire la suite</a></li><li><h3>Tisane miel citron</h3><p>La boisson réconfortante des soirées d’hiver.</p><a href="#">Lire la suite</a></li>
+  </ul>
+
+  <h2>Donnez votre avis</h2>
+  <form class="avis" novalidate onsubmit="return send(event)">
+    <p class="hint" style="margin-top:0">Les champs marqués d’un * sont obligatoires.</p>
+    <label for="nom">Prénom *</label><input id="nom" autocomplete="given-name" required>
+    <label for="mail">Adresse e-mail *</label><input id="mail" type="email" autocomplete="email" aria-describedby="mail-h" required>
+    <p class="hint" id="mail-h">Format : nom@domaine.fr</p>
+    <label for="txt">Votre avis</label><textarea id="txt" rows="3"></textarea>
+    <p style="margin-top:18px"><button class="btn" type="submit">Publier mon avis</button></p>
+    <p class="status" id="st3" role="status"></p>
+  </form>
+</div>
+<aside class="side" aria-label="Produits associés">
+  <div class="box">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMzAwIDE2MCI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMTYwIiByeD0iMTYiIGZpbGw9IiNGMzlDMTIiLz48dGV4dCB4PSIxNTAiIHk9IjcwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPktpdCBwYWluIGTigJnDqXBpY2VzPC90ZXh0Pgo8dGV4dCB4PSIxNTAiIHk9IjEyMiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7iiJIxNSAlPC90ZXh0Pjwvc3ZnPg==" alt="Kit pain d’épices −15 %">
+    <p>Tous les ingrédients secs et un moule en papier, prêts à l’emploi.</p>
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiNGREY2RTMiLz4KPHJlY3QgeD0iNTgiIHk9IjMwIiB3aWR0aD0iNDQiIGhlaWdodD0iMTQiIHJ4PSI0IiBmaWxsPSIjMkMzRTUwIi8+PHJlY3QgeD0iNTAiIHk9IjQyIiB3aWR0aD0iNjAiIGhlaWdodD0iODYiIHJ4PSIxNCIgZmlsbD0iI0U4QTMzRCIvPjxyZWN0IHg9IjYwIiB5PSI3MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjI4IiByeD0iMyIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==" alt="" width="120" height="120">
+    <p><a href="#">Voir le kit pain d’épices</a></p>
+  </div>
+</aside>
+</div>
+<button class="print" type="button" onclick="window.print()">Imprimer la recette</button>
+</main>
+<footer><ul><li><a href="#">Mentions légales</a></li><li><a href="#">Accessibilité : partiellement conforme</a></li><li><a href="#">Plan du site</a></li><li><a href="#">Contact</a></li></ul></footer>
+
+<dialog id="list" aria-labelledby="list-t">
+  <h2 id="list-t">Recevoir la liste de courses</h2>
+  <button class="x" type="button" onclick="document.getElementById('list').close()"><span aria-hidden="true">×</span><span class="sr">Fermer</span></button>
+  <form method="dialog">
+    <label for="lm">Adresse e-mail</label><input id="lm" type="email" autocomplete="email" aria-describedby="lm-h" autofocus>
+    <p class="hint" id="lm-h">Format : nom@domaine.fr</p>
+    <p><button class="btn">Envoyer la liste</button></p>
+  </form>
+</dialog>
+<script>
+  const dlg = document.getElementById('list'), opener = document.getElementById('open-list');
+  opener.addEventListener('click', () => dlg.showModal());
+  dlg.addEventListener('close', () => opener.focus());
+  function send(e) {
+    e.preventDefault();
+    const m = document.getElementById('mail'), n = document.getElementById('nom');
+    const okMail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value), okNom = n.value.trim() !== '';
+    m.classList.toggle('bad', !okMail); n.classList.toggle('bad', !okNom);
+    document.getElementById('st3').textContent = (okMail && okNom) ? 'Merci, votre avis sera publié après relecture.' : '';
+    return false;
+  }
+</script>
+</body>
+</html>

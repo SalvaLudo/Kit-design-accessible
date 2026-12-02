@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composants Ruche &amp; Co – version à tester</title>
+<style>
+  * { outline: none; }
+  body { margin: 0; padding: 30px 40px; font-family: Montserrat, "Segoe UI", Arial, sans-serif; color: #2C3E50; background: #F7F9FC; }
+  .intro { color: #5B6B82; margin: 0 0 30px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+  .panel { background: #fff; border: 2px solid #C9D6EA; border-radius: 16px; padding: 24px 30px; width: 420px; box-sizing: border-box; }
+  .panel > div.t { font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; }
+  .btn { display: inline-block; background: #F39C12; color: #fff; font-weight: 700; font-size: .95rem; padding: 0 26px; line-height: 36px; border-radius: 18px; cursor: pointer; user-select: none; }
+  .btn:hover { background: #E67E22; }
+  .heart { display: inline-block; font-size: 18px; color: #B2BEC3; cursor: pointer; margin-left: 30px; vertical-align: middle; }
+  .heart.on { color: #F39C12; }
+  .msg { margin-top: 16px; min-height: 22px; font-size: .9rem; color: #95A5A6; }
+  .card { width: 340px; background: #fff; border: 1px solid #E3E8F0; border-radius: 14px; overflow: hidden; cursor: pointer; position: relative; transition: box-shadow .2s; }
+  .card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  .card img { width: 100%; height: 200px; object-fit: contain; background: #FDF6E3; display: block; }
+  .card .heart { position: absolute; top: 12px; right: 14px; margin: 0; }
+  .card .body { padding: 16px 22px 22px; }
+  .card .name { font-size: 1.3rem; font-weight: 700; }
+  .card .sub { color: #95A5A6; font-size: .9rem; margin: 4px 0 16px; }
+  .card .price { color: #F39C12; font-size: 1.4rem; font-weight: 800; }
+  .card a { display: inline-block; margin-top: 14px; color: #2ECC71; font-size: .85rem; font-weight: 600; text-decoration: none; }
+  form .f { position: relative; margin-bottom: 14px; }
+  form input[type=text], form input[type=email], form input[type=password] { width: 100%; box-sizing: border-box; height: 46px; border: 2px solid #DFE6E9; border-radius: 8px; padding: 0 14px; font: inherit; }
+  form input.err { border-color: #C62828; }
+  form .star { position: absolute; right: 10px; top: 4px; color: #E74C3C; font-weight: 700; }
+  .cgu { font-size: 12px; color: #95A5A6; display: flex; align-items: center; gap: 8px; margin: 6px 0 16px; }
+  .cgu input { width: 12px; height: 12px; margin: 0; }
+  .ok { background: #DFE6E9; color: #B2BEC3; border: 0; border-radius: 8px; height: 44px; width: 120px; font-weight: 700; font-size: 1rem; }
+  .ok.ready { background: #F39C12; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<div style="font-size:1.6rem;font-weight:700">Composants Ruche &amp; Co</div>
+<p class="intro">Testez chaque composant à la souris, puis au clavier seul (Tab, Maj+Tab, Entrée, Espace).</p>
+<div class="grid">
+  <div class="panel">
+    <div class="t">1. Bouton</div>
+    <div class="btn" onclick="document.getElementById('m1').textContent='Produit ajouté au panier.'">Ajouter au panier</div>
+    <span class="heart" onclick="this.classList.toggle('on');this.textContent=this.classList.contains('on')?'♥':'♡'">♡</span>
+    <div class="msg" id="m1"></div>
+  </div>
+  <div class="panel">
+    <div class="t">2. Carte cliquable</div>
+    <div class="card" onclick="document.getElementById('m2').textContent='Ouverture de la fiche produit…'">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MjAiIGhlaWdodD0iNTYwIiB2aWV3Qm94PSI2MCAxOTUgNjIwIDU2MCI+PHJlY3QgeD0iNjAiIHk9IjE5NSIgd2lkdGg9IjYyMCIgaGVpZ2h0PSI1NjAiIHJ4PSIxOCIgZmlsbD0iI0ZERjZFMyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjc1IiB5PSIzMDUiIHdpZHRoPSIxOTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzJDM0U1MCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMjUwIiB5PSIzNTAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMzIwIiByeD0iNDAiIGZpbGw9IiNFOEEzM0QiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPjxyZWN0IHg9IjI2NSIgeT0iMzcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMjYwIiByeD0iMTUiIGZpbGw9IiNGNUM5N0EiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjciLz48cmVjdCB4PSIyODUiIHk9IjQ0NSIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIxMjAiIHJ4PSI4IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgLz48dGV4dCB4PSIzNzAiIHk9IjQ5NSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+TWllbCBkZTwvdGV4dD48dGV4dCB4PSIzNzAiIHk9IjUyMSIgZm9udC1mYW1pbHk9Ik1vbnRzZXJyYXQsIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMkMzRTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+bGF2YW5kZTwvdGV4dD48cGF0aCBkPSJNMzIwIDU0NyBxNTAgLTE0IDEwMCAwIiBzdHJva2U9IiM4RTdDQzMiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==">
+      <span class="heart" onclick="event.stopPropagation();this.classList.toggle('on');this.textContent=this.classList.contains('on')?'♥':'♡'">♡</span>
+      <div class="body">
+        <div class="name">Miel de châtaignier</div>
+        <div class="sub">250 g · Cévennes</div>
+        <div class="price">8,90 €</div>
+        <a href="#" onclick="event.preventDefault()">En savoir plus</a>
+      </div>
+    </div>
+    <div class="msg" id="m2"></div>
+  </div>
+  <div class="panel">
+    <div class="t">3. Formulaire d’inscription</div>
+    <div style="font-size:1.25rem;font-weight:700;margin-bottom:16px">Créer un compte</div>
+    <form onsubmit="event.preventDefault();document.getElementById('m3').textContent='Compte créé.'">
+      <div class="f"><input type="text" placeholder="Nom" id="n"><span class="star">*</span></div>
+      <div class="f"><input type="email" placeholder="E-mail" id="e"><span class="star">*</span></div>
+      <div class="f"><input type="password" placeholder="Mot de passe" id="p"><span class="star">*</span></div>
+      <div class="cgu"><input type="checkbox" id="c"><span>J'accepte les conditions générales</span></div>
+      <button class="ok" id="ok" disabled>OK</button>
+      <div class="msg" id="m3"></div>
+    </form>
+  </div>
+</div>
+<script>
+  const ids = ['n', 'e', 'p', 'c'];
+  function check() {
+    const e = document.getElementById('e');
+    e.classList.toggle('err', e.value !== '' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.value));
+    const p = document.getElementById('p');
+    p.classList.toggle('err', p.value !== '' && (p.value.length < 12 || !/\d/.test(p.value)));
+    const ok = ['n', 'e', 'p'].every(i => document.getElementById(i).value && !document.getElementById(i).classList.contains('err')) && document.getElementById('c').checked;
+    const b = document.getElementById('ok'); b.disabled = !ok; b.classList.toggle('ready', ok);
+  }
+  ids.forEach(i => document.getElementById(i).addEventListener('input', check));
+  document.getElementById('c').addEventListener('change', check);
+</script>
+</body>
+</html>

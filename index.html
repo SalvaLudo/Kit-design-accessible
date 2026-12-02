@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit apprenant – Design accessible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: un cahier d'exercices de formation, clair et rassurant, sans fioriture.
+IDEA: la pochette remise en début de stage : une fiche par atelier, rangée dans l'ordre des deux jours.
+PICTURE: en tête, une planche de pastilles numérotées et un contour de focus, motif des ateliers.
+COLOUR and TYPE: marine profond dominant, blanc, orange brûlé en accent ; Montserrat, quatre tailles.
+LAYOUT: bandeau marine pleine largeur, puis prérequis, fiches d'ateliers en grille, outils de test, pied.
+*/
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0d1626);--ink:light-dark(#1c2a3a,#e8eef7);--muted:light-dark(#4f5d6e,#b5c2d3);
+ --navy:#001D47;--card:light-dark(#f2f6fc,#15233a);--line:light-dark(#8395A7,#5d7391);
+ --accent:light-dark(#B54708,#ffb27a);--link:light-dark(#145ccc,#8cbcff);--focus:light-dark(#001D47,#ffffff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--link);font-weight:600}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.hero p{margin:0 0 10px;max-width:60ch;color:#dfe8f5}
+.hero .tag{display:inline-block;margin-bottom:16px;font-weight:700;color:#ffd9bd}
+.hero svg{width:100%;height:auto;display:block}
+h2{font-size:30px;line-height:1.1;margin:0 0 18px}
+h3{font-size:20px;margin:0}
+.pre{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.pre li{background:var(--card);border-radius:12px;padding:16px 18px}
+.pre strong{display:block;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.card{border:2px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .head{display:flex;gap:14px;align-items:center}
+.num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+:root[data-theme=dark] .num{background:#2a4a7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .num{background:#2a4a7a}}
+.meta{color:var(--muted);font-size:14px;margin:2px 0 0}
+.card p{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:8px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid transparent}
+.btn.primary{background:#B54708;color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn[hidden]{display:none}
+.note{font-size:14px;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.status{min-height:1.4em;font-size:14px;font-weight:700;color:var(--accent);margin:0}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tool{background:var(--card);border-radius:12px;padding:18px}
+.tool h3{font-size:17px;margin-bottom:6px}
+.tool p{margin:0}
+code{overflow-wrap:anywhere;font-size:13px;background:light-dark(#e6edf7,#0b1424);padding:2px 5px;border-radius:4px}
+.bm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.all{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;padding:22px 26px}
+.all p{margin:0;max-width:62ch}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:360px}}
+@media(prefers-reduced-motion:no-preference){.ring{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.35}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Formation Orsys · Ludotic · 2 jours</span>
+      <h1>Design graphique accessible : votre kit d’ateliers</h1>
+      <p>Toutes les pages à tester et les fichiers de travail des ateliers, rangés dans l’ordre de la formation.</p>
+      <p>Les fichiers Figma vous sont partagés en séance par votre formateur.</p>
+    </div>
+    <svg viewBox="0 0 420 260" role="img" aria-label="Illustration : une maquette annotée de pastilles numérotées et d’un contour de focus">
+      <rect x="10" y="10" width="400" height="240" rx="18" fill="#0b2a5c"/>
+      <rect x="30" y="30" width="360" height="34" rx="8" fill="#ffffff" opacity=".92"/>
+      <rect x="30" y="80" width="200" height="150" rx="10" fill="#FDF6E3"/>
+      <rect x="95" y="120" width="70" height="84" rx="16" fill="#E8A33D"/><rect x="104" y="108" width="52" height="16" rx="5" fill="#2C3E50"/>
+      <rect x="250" y="84" width="140" height="18" rx="5" fill="#ffffff" opacity=".9"/>
+      <rect x="250" y="112" width="110" height="12" rx="5" fill="#ffffff" opacity=".55"/>
+      <rect x="250" y="150" width="120" height="40" rx="8" fill="#B54708"/>
+      <rect class="ring" x="243" y="143" width="134" height="54" rx="12" fill="none" stroke="#ffffff" stroke-width="4"/>
+      <g font-family="Montserrat,Arial" font-weight="800" font-size="15" text-anchor="middle" fill="#fff">
+        <circle cx="30" cy="30" r="15" fill="#176AE5"/><text x="30" y="35">1</text>
+        <circle cx="250" cy="84" r="15" fill="#176AE5"/><text x="250" y="89">2</text>
+        <circle cx="250" cy="150" r="15" fill="#176AE5"/><text x="250" y="155">3</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="t-pre">
+  <div class="wrap">
+    <h2 id="t-pre">Avant la formation</h2>
+    <ul class="pre">
+      <li><strong>Un navigateur à jour</strong>Chrome, Edge ou Firefox, sur un ordinateur.</li>
+      <li><strong>Un compte Figma</strong>La version gratuite suffit : <a href="https://www.figma.com/fr-fr/">figma.com</a></li>
+      <li><strong>Colour Contrast Analyser</strong>Mesure des contrastes : <a href="https://www.tpgi.com/color-contrast-checker/">tpgi.com</a></li>
+      <li><strong>NVDA (Windows)</strong>Lecteur d’écran gratuit : <a href="https://www.nvaccess.org/download/">nvaccess.org</a></li>
+    </ul>
+    <p class="note" style="margin-top:12px">Sur un poste professionnel, l’installation de logiciels demande souvent l’accord de votre service informatique : anticipez.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-at" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="t-at">Les ateliers</h2>
+    <div class="grid" id="ateliers"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-tools" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="t-tools">Comment tester les pages</h2>
+    <div class="tools">
+      <div class="tool"><h3>Au clavier</h3><p>Posez la souris. Tab et Maj + Tab pour avancer et reculer, Entrée ou Espace pour activer, Échap pour fermer.</p></div>
+      <div class="tool"><h3>Texte à 200 %</h3><p>Zoom du navigateur : Ctrl + (Cmd + sur Mac) jusqu’à 200 %, fenêtre en plein écran.</p></div>
+      <div class="tool"><h3>Largeur de 320 px</h3><p>Outils de développement (F12), vue adaptative, largeur 320 px. Ou zoom à 400 % sur une fenêtre de 1 280 px.</p></div>
+      <div class="tool"><h3>Espacement du texte</h3>
+        <p>Créez un favori dans votre navigateur et collez ce code comme adresse, puis cliquez sur le favori quand la page à tester est ouverte.</p>
+        <div class="bm"><button class="btn ghost" type="button" id="copy-bm">Copier le code du favori</button><p class="status" id="copy-st" role="status"></p></div>
+        <p style="margin-top:8px"><code id="bm-code"></code></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-all" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="t-all">Tout récupérer</h2>
+    <div class="all">
+      <p>Un seul fichier avec tous les éléments de travail des ateliers (pages HTML, visuels SVG et PNG, grille Excel), à ouvrir sur votre ordinateur.</p>
+      <div><a class="btn primary" href="dl/Kit_apprenants_complet.zip" download>Télécharger tout le kit (.zip, 1,5 Mo)</a>
+      <p class="status" role="status"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-top:0">
+  <div class="wrap">
+    <p>Les pages d’exercices contiennent volontairement des erreurs d’accessibilité : ne les prenez pas comme modèles. Les corrigés sont présentés en séance.</p>
+    <p>Les pages d’exercices s’ouvrent dans un nouvel onglet : fermez-le pour revenir au kit.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const AT = [
+    { n: '1', t: 'Audit et refonte d’une palette', d: '40 min · en binôme',
+      p: 'Mesurer les contrastes de la palette de Ruche & Co, simuler des daltonismes et proposer une palette corrigée.',
+      figma: true, zip: ['Atelier1_Palette_Ruche-et-Co.zip', '0,6 Mo'], dir: 'atelier1', files: ['palette_fournie', 'ecran_a_auditer', 'matrice_a_completer'].flatMap(f => [f + '.svg', f + '.png']) },
+    { n: '2', t: 'Corriger une fiche produit', d: '35 min · individuel',
+      p: 'Relever les défauts de la fiche « Miel de lavande bio », la tester à 200 % et à 320 px, corriger les titres.',
+      page: ['files/atelier2/fiche_produit_a_corriger.html', 'Ouvrir la fiche à tester'], figma: true, zip: ['Atelier2_Fiche-produit.zip', '0,5 Mo'], dir: 'atelier2', files: ['fiche_produit_a_corriger.html', 'fiche_produit_a_corriger.svg', 'fiche_produit_a_corriger.png', 'tests_a_mener.svg', 'tests_a_mener.png'] },
+    { n: '3', t: 'Un composant UI conforme', d: '45 min · en binôme',
+      p: 'Choisir un bouton, une carte ou un formulaire, le tester au clavier puis le dessiner dans tous ses états.',
+      page: ['files/atelier3/composants_a_tester.html', 'Ouvrir les composants à tester'], figma: true, zip: ['Atelier3_Composants.zip', '0,5 Mo'], dir: 'atelier3', files: ['composants_a_tester.html', 'composants_de_depart.svg', 'composants_de_depart.png', 'planche_etats_a_completer.svg', 'planche_etats_a_completer.png'] },
+    { n: '4', t: 'Annoter le parcours clavier', d: '30 min · en binôme',
+      p: 'Parcourir la page d’accueil au clavier, numéroter l’ordre de tabulation et décrire le comportement de la modale.',
+      page: ['files/atelier4/page_accueil_a_tester.html', 'Ouvrir la page d’accueil à tester'], figma: true, zip: ['Atelier4_Parcours-clavier.zip', '0,6 Mo'], dir: 'atelier4', files: ['page_accueil_a_tester.html', 'page_accueil.svg', 'page_accueil.png', 'modale_connexion.svg', 'modale_connexion.png', 'fiche_comportement_modale.svg', 'fiche_comportement_modale.png'] },
+    { n: 'F', t: 'Exercice final : audit d’un écran complet', d: '45 à 60 min · en binôme',
+      p: 'Auditer la recette « Pain d’épices au miel » avec la grille de contrôle : conforme, non conforme ou non applicable.',
+      page: ['files/final/recette_pain_epices.html', 'Ouvrir la recette à auditer'], extra: ['Grille_controle_participant.xlsx', 'Télécharger la grille (.xlsx)'],
+      zip: ['Exercice-final_Audit.zip', '30 Ko'], dir: 'final', files: ['recette_pain_epices.html', '@grille'] },
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('ateliers').innerHTML = AT.map(a => `
+    <article class="card" aria-labelledby="at-${a.n}">
+      <div class="head"><span class="num" aria-hidden="true">${esc(a.n)}</span>
+        <div><h3 id="at-${a.n}">${a.n === 'F' ? '' : 'Atelier ' + esc(a.n) + ' — '}${esc(a.t)}</h3><p class="meta">${esc(a.d)}</p></div></div>
+      <p>${esc(a.p)}</p>
+      ${a.figma ? '<p class="note">Fichier Figma : lien partagé en séance. Faites « Dupliquer dans mes brouillons » pour travailler sur votre copie.</p>' : ''}
+      <div class="actions">
+        ${a.page ? `<a class="btn primary" href="${esc(a.page[0])}" target="_blank" rel="noopener">${esc(a.page[1])}<span class="sr"> (nouvel onglet)</span></a>` : ''}
+        ${a.extra ? `<a class="btn ghost" href="dl/${esc(a.extra[0])}" download>${esc(a.extra[1])}</a>` : ''}
+        <a class="btn ghost" href="dl/${esc(a.zip[0])}" download>Fichiers de l’atelier (.zip, ${esc(a.zip[1])})</a>
+      </div>
+      <p class="status" role="status"></p>
+    </article>`).join('');
+
+  const BM = "javascript:(function(){var s=document.createElement('style');s.textContent='*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}';document.head.appendChild(s);})();";
+  document.getElementById('bm-code').textContent = BM;
+  document.getElementById('copy-bm').addEventListener('click', async () => {
+    const st = document.getElementById('copy-st');
+    try { await navigator.clipboard.writeText(BM); st.textContent = 'Code copié.'; }
+    catch (e) { st.textContent = 'Copie impossible : sélectionnez le code ci-dessous.'; }
+  });
+
+  let dlApi;
+  const statusOf = b => (b.closest('.card') || b.closest('.all')).querySelector('.status');
+  async function grille() {
+    const r = await fetch('data/grille.json'); if (!r.ok) throw new Error('grille');
+    const j = await r.json(); const bin = atob(j.b64); const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return { name: j.name, data: new Blob([u]) };
+  }
+  // Petit générateur de .zip (sans compression), sans bibliothèque externe
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  class Zip {
+    constructor() { this.items = []; }
+    file(name, blob) { this.items.push([name, blob]); }
+    async generate() {
+      const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+      for (const [name, blob] of this.items) {
+        const data = new Uint8Array(await blob.arrayBuffer()), nm = enc.encode(name), crc = crc32(data);
+        const h = new DataView(new ArrayBuffer(30));
+        h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+        h.setUint16(10, 0, true); h.setUint16(12, 0x21, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true);
+        h.setUint32(22, data.length, true); h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+        parts.push(h.buffer, nm, data);
+        const c = new DataView(new ArrayBuffer(46));
+        c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+        c.setUint16(10, 0, true); c.setUint16(12, 0, true); c.setUint16(14, 0x21, true); c.setUint32(16, crc, true);
+        c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, nm.length, true);
+        c.setUint32(42, off, true);
+        central.push(c.buffer, nm);
+        off += 30 + nm.length + data.length;
+      }
+      const size = central.reduce((n, p) => n + p.byteLength, 0);
+      const e = new DataView(new ArrayBuffer(22));
+      e.setUint32(0, 0x06054b50, true); e.setUint16(8, this.items.length, true); e.setUint16(10, this.items.length, true);
+      e.setUint32(12, size, true); e.setUint32(16, off, true);
+      return new Blob([...parts, ...central, e.buffer], { type: 'application/zip' });
+    }
+  }
+  async function addAtelier(zip, a, root) {
+    for (const f of a.files) {
+      if (f === '@grille') { const g = await grille(); zip.file(root + g.name, g.data); continue; }
+      const r = await fetch('files/' + a.dir + '/' + f); if (!r.ok) throw new Error(f);
+      zip.file(root + f, await r.blob());
+    }
+  }
+  document.addEventListener('click', async ev => {
+    const b = ev.target.closest('.dl'); if (!b) return;
+    const st = statusOf(b);
+    st.textContent = 'Préparation du fichier…';
+    const api = await getDl();
+    if (!api) { st.textContent = 'Le téléchargement n’est pas disponible dans cette vue. Rechargez la page, ou demandez les fichiers à votre formateur.'; return; }
+    try {
+      st.textContent = 'Préparation du fichier…';
+      const name = b.dataset.file; let data;
+      if (name === 'Grille_controle_participant.xlsx') data = (await grille()).data;
+      else {
+        const zip = new Zip();
+        if (name === 'Kit_apprenants_complet.zip') { for (const a of AT) await addAtelier(zip, a, 'Kit_apprenants_DGA/' + a.zip[0].replace('.zip', '') + '/'); }
+        else { const a = AT.find(x => x.zip[0] === name); await addAtelier(zip, a, name.replace('.zip', '') + '/'); }
+        data = await zip.generate();
+      }
+      await api.save({ filename: name, data });
+      st.textContent = 'Fichier enregistré.';
+    } catch (e) {
+      st.textContent = (e && e.code === 'declined') ? 'Téléchargement annulé.' : 'Le téléchargement a échoué. Réessayez, ou demandez le fichier à votre formateur.';
+    }
+  });
+  let dlPromise;
+  function getDl() {
+    if (dlApi) return Promise.resolve(dlApi);
+    if (!dlPromise) dlPromise = (async () => {
+      for (let i = 0; i < 50 && !(window.claude && window.claude.use); i++) await new Promise(r => setTimeout(r, 200));
+      if (!(window.claude && window.claude.use)) return null;
+      try { return await window.claude.use('downloads'); } catch (e) { return null; }
+    })().then(api => { dlApi = api; if (!api) dlPromise = null; return api; });
+    return dlPromise;
+  }
+  getDl();
+}
+</script>
+</body>
+</html>
